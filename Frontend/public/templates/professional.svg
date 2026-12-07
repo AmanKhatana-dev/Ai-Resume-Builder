@@ -1,0 +1,68 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600" height="850" viewBox="0 0 600 850">
+
+  <rect width="600" height="850" rx="5" fill="#ffffff"/>
+  <rect width="600" height="12" fill="#52677d"/>
+
+  <g font-family="Arial, sans-serif">
+
+    <text x="300" y="70" text-anchor="middle"
+          font-size="36" font-weight="bold" fill="#263747">
+      JAMES WILSON
+    </text>
+
+    <text x="300" y="102" text-anchor="middle"
+          font-size="14" letter-spacing="4" fill="#52677d">
+      BUSINESS ANALYST
+    </text>
+
+    <text x="300" y="135" text-anchor="middle"
+          font-size="12" fill="#777777">
+      james@example.com | London, UK
+    </text>
+
+    <rect x="40" y="160" width="520" height="2" fill="#52677d"/>
+
+    <g fill="#52677d" font-size="18" font-weight="bold">
+      <text x="40" y="205">PROFESSIONAL SUMMARY</text>
+      <text x="40" y="325">WORK EXPERIENCE</text>
+      <text x="40" y="545">EDUCATION</text>
+      <text x="40" y="680">CORE COMPETENCIES</text>
+    </g>
+
+    <g fill="#333333" font-size="14">
+      <text x="40" y="240">Analytical professional focused on business growth,</text>
+      <text x="40" y="263">process optimisation and data-driven decisions.</text>
+
+      <text x="40" y="365" font-weight="bold">Senior Business Analyst</text>
+      <text x="560" y="365" text-anchor="end">2022 - Present</text>
+      <text x="40" y="395">Global Technology Solutions</text>
+      <text x="40" y="430">• Developed business performance dashboards.</text>
+      <text x="40" y="460">• Improved operational workflows.</text>
+      <text x="40" y="490">• Managed stakeholder requirements.</text>
+
+      <text x="40" y="585" font-weight="bold">Bachelor of Business Administration</text>
+      <text x="40" y="615">Business and Management Studies</text>
+    </g>
+
+    <g fill="#e8eef4">
+      <rect x="40" y="710" width="160" height="35" rx="4"/>
+      <rect x="220" y="710" width="160" height="35" rx="4"/>
+      <rect x="400" y="710" width="160" height="35" rx="4"/>
+      <rect x="40" y="760" width="160" height="35" rx="4"/>
+      <rect x="220" y="760" width="160" height="35" rx="4"/>
+      <rect x="400" y="760" width="160" height="35" rx="4"/>
+    </g>
+
+    <g fill="#263747" font-size="12" text-anchor="middle">
+      <text x="120" y="732">Data Analysis</text>
+      <text x="300" y="732">SQL</text>
+      <text x="480" y="732">Power BI</text>
+      <text x="120" y="782">Strategy</text>
+      <text x="300" y="782">Communication</text>
+      <text x="480" y="782">Leadership</text>
+    </g>
+
+  </g>
+</svg>
