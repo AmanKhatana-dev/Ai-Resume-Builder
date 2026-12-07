@@ -1,0 +1,74 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600" height="850" viewBox="0 0 600 850">
+
+  <rect width="600" height="850" rx="5" fill="#fff8f6"/>
+  <rect width="600" height="195" fill="#965963"/>
+
+  <g font-family="Arial, sans-serif">
+
+    <text x="40" y="75" font-size="42"
+          font-weight="bold" fill="#ffffff">
+      OLIVIA
+    </text>
+
+    <text x="40" y="123" font-size="42"
+          font-weight="bold" fill="#ffffff">
+      BENNETT
+    </text>
+
+    <text x="40" y="160" font-size="14"
+          letter-spacing="4" fill="#ffdce3">
+      PRODUCT DESIGNER
+    </text>
+
+    <rect x="40" y="235" width="170" height="570"
+          rx="8" fill="#f1dce0"/>
+
+    <g fill="#965963" font-size="17" font-weight="bold">
+      <text x="55" y="275">CONTACT</text>
+      <text x="55" y="405">SKILLS</text>
+      <text x="55" y="620">EDUCATION</text>
+
+      <text x="240" y="270">ABOUT ME</text>
+      <text x="240" y="400">EXPERIENCE</text>
+      <text x="240" y="650">PROJECTS</text>
+    </g>
+
+    <g fill="#403539" font-size="12">
+      <text x="55" y="310">olivia@example.com</text>
+      <text x="55" y="335">London, UK</text>
+      <text x="55" y="360">olivia.design</text>
+
+      <text x="55" y="445">Product Design</text>
+      <text x="55" y="480">Figma</text>
+      <text x="55" y="515">Prototyping</text>
+      <text x="55" y="550">UX Research</text>
+
+      <text x="55" y="660">Bachelor of Design</text>
+      <text x="55" y="685">Digital Media</text>
+
+      <text x="240" y="305">Passionate about creating intuitive</text>
+      <text x="240" y="330">and meaningful digital experiences.</text>
+
+      <text x="240" y="440" font-weight="bold">
+        Senior Product Designer
+      </text>
+
+      <text x="240" y="470">Creative Technology Studio</text>
+      <text x="240" y="510">Designed scalable design systems.</text>
+      <text x="240" y="540">Improved digital user experiences.</text>
+      <text x="240" y="570">Collaborated with engineering teams.</text>
+
+      <text x="240" y="690" font-weight="bold">
+        Digital Experience Platform
+      </text>
+
+      <text x="240" y="725">Modern and accessible interfaces.</text>
+    </g>
+
+    <rect x="240" y="355" width="320" height="1" fill="#d9b8c0"/>
+    <rect x="240" y="610" width="320" height="1" fill="#d9b8c0"/>
+
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600" height="850" viewBox="0 0 600 850">
+
+  <rect width="600" height="850" rx="5" fill="#ffffff"/>
+
+  <rect width="190" height="850" fill="#24282e"/>
+
+  <g font-family="Arial, sans-serif">
+
+    <text x="220" y="65" font-size="32"
+          font-weight="bold" fill="#24282e">
+      ALEX MORGAN
+    </text>
+
+    <text x="220" y="94" font-size="13"
+          letter-spacing="3" fill="#777777">
+      SOFTWARE ENGINEER
+    </text>
+
+    <rect x="220" y="115" width="340" height="2"
+          fill="#b5a17c"/>
+
+    <g fill="#ffffff" font-size="14">
+
+      <text x="25" y="65" font-weight="bold">CONTACT</text>
+
+      <text x="25" y="100" font-size="11">alex@example.com</text>
+      <text x="25" y="123" font-size="11">London, UK</text>
+      <text x="25" y="146" font-size="11">alex.dev</text>
+
+      <text x="25" y="210" font-weight="bold">SKILLS</text>
+
+      <text x="25" y="250">JavaScript</text>
+      <text x="25" y="280">React</text>
+      <text x="25" y="310">Node.js</text>
+      <text x="25" y="340">Java</text>
+      <text x="25" y="370">MongoDB</text>
+
+      <text x="25" y="450" font-weight="bold">EDUCATION</text>
+
+      <text x="25" y="490" font-size="12">Computer Science</text>
+      <text x="25" y="515" font-size="11">Bachelor's Degree</text>
+
+    </g>
+
+    <g fill="#24282e">
+
+      <text x="220" y="160" font-size="17"
+            font-weight="bold">PROFESSIONAL PROFILE</text>
+
+      <text x="220" y="195" font-size="12">
+        Software engineer passionate about building
+      </text>
+
+      <text x="220" y="215" font-size="12">
+        reliable, scalable digital experiences.
+      </text>
+
+      <text x="220" y="285" font-size="17"
+            font-weight="bold">EXPERIENCE</text>
+
+      <text x="220" y="325" font-size="14"
+            font-weight="bold">Software Developer</text>
+
+      <text x="220" y="350" font-size="11"
+            fill="#777777">Technology Company</text>
+
+      <text x="220" y="385" font-size="12">
+        Developed responsive web applications.
+      </text>
+
+      <text x="220" y="410" font-size="12">
+        Integrated REST APIs and database systems.
+      </text>
+
+      <text x="220" y="435" font-size="12">
+        Improved application performance.
+      </text>
+
+      <text x="220" y="510" font-size="17"
+            font-weight="bold">PROJECTS</text>
+
+      <text x="220" y="550" font-size="14"
+            font-weight="bold">AI Resume Builder</text>
+
+      <text x="220" y="580" font-size="12">
+        An intelligent resume building platform.
+      </text>
+
+      <text x="220" y="605" font-size="12">
+        Built using React, Node.js and MongoDB.
+      </text>
+
+    </g>
+
+  </g>
+
+</svg>
