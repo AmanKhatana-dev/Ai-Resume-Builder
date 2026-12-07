@@ -23,7 +23,8 @@ const userSchema = new Schema({
 // Pre-save middleware to hash password
 userSchema.pre('save', async function(next) {
   if (!this.isModified('password')) {
-    next();
+    return next();
+
   }
   try {
     const salt = await bcrypt.genSalt(10);
