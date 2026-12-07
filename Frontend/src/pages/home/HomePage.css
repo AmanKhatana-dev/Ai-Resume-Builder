@@ -1,0 +1,596 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+.resume-home {
+  --theme-bg: #252525;
+  --theme-accent: #d4cbb9;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  font-family: "Manrope", Arial, sans-serif;
+
+  background-color: var(--theme-bg);
+  background-image: radial-gradient(
+    ellipse at 50% 40%,
+    #ffffff20,
+    transparent 70%
+  );
+
+  transition: background-color 1s ease;
+}
+
+/* Navigation */
+
+.resume-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 5%;
+  position: relative;
+  z-index: 10;
+}
+
+.resume-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.resume-logo span {
+  color: var(--theme-accent);
+}
+
+.resume-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 14px 30px;
+  background: #00000030;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff15;
+  border-radius: 50px;
+}
+
+.resume-nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.resume-nav-links a:hover {
+  opacity: 1;
+}
+
+.resume-login {
+  border: 1px solid #ffffff40;
+  border-radius: 50px;
+  padding: 10px 24px;
+  transition: background 0.3s;
+}
+
+.resume-login:hover {
+  background: #ffffff20;
+}
+
+/* Hero layout */
+
+.resume-hero {
+  flex: 1;
+  min-height: 75vh;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 0.7fr;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 5%;
+  position: relative;
+}
+
+.resume-background-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(65px, 13vw, 220px);
+  font-weight: 900;
+  letter-spacing: -5px;
+  opacity: 0.035;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.resume-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.resume-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  opacity: 0.65;
+}
+
+.resume-hero-content h1 {
+  font-size: clamp(42px, 4.5vw, 80px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+
+.resume-hero-content h1 span {
+  color: var(--theme-accent);
+}
+
+.resume-hero-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 330px;
+  opacity: 0.7;
+}
+
+.resume-primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 14px 26px;
+  color: #161616;
+  background: white;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.3s;
+}
+
+.resume-primary-button:hover {
+  transform: translateY(-4px);
+}
+
+/* Floating resume */
+
+.resume-visual {
+  min-height: 450px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.resume-image-container {
+  width: 85%;
+  max-width: 380px;
+  position: relative;
+  z-index: 2;
+  animation: resume-enter 0.8s ease both;
+}
+
+.resume-preview-image {
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(20px 30px 25px #00000040);
+  animation: resume-float 5s ease-in-out infinite;
+}
+
+.resume-floating-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 65%;
+  height: 30px;
+  transform: translateX(-50%);
+  background: #00000060;
+  filter: blur(20px);
+  border-radius: 50%;
+}
+
+/* Template details */
+
+.resume-template-details {
+  position: relative;
+  z-index: 2;
+}
+
+.resume-template-number {
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: 0.6;
+}
+
+.resume-template-details h2 {
+  font-size: 32px;
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.resume-template-details p {
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.7;
+  margin-bottom: 35px;
+}
+
+.resume-selector-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.resume-color-options {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.resume-color-option {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: transform 0.3s;
+}
+
+.resume-color-option.active {
+  border-color: white;
+  transform: scale(1.15);
+}
+
+.resume-carousel-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.resume-carousel-controls button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.resume-carousel-controls button:hover {
+  background: #ffffff25;
+}
+
+/* Footer */
+
+.resume-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 5%;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.resume-footer > span {
+  opacity: 0.55;
+}
+
+.resume-pagination {
+  display: flex;
+  gap: 18px;
+}
+
+.resume-pagination button {
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.resume-pagination button.active {
+  opacity: 1;
+  border-bottom: 1px solid white;
+}
+
+/* Animations */
+
+@keyframes resume-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(-2deg);
+  }
+}
+
+@keyframes resume-enter {
+  from {
+    opacity: 0;
+    transform: translateX(100px) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .resume-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .resume-hero-content p {
+    margin: auto;
+  }
+
+  .resume-visual {
+    min-height: 350px;
+  }
+
+  .resume-image-container {
+    max-width: 260px;
+  }
+
+  .resume-color-options,
+  .resume-carousel-controls {
+    justify-content: center;
+  }
+
+  .resume-nav-links {
+    display: none;
+  }
+
+  .resume-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-home *,
+  .resume-home {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   CINEMATIC SCROLL ANIMATIONS
+========================================= */
+
+.resume-scroll-home {
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  transition: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.resume-scroll-home .resume-hero {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.5fr)
+    minmax(0, 0.7fr);
+
+  min-height: 0;
+}
+
+.resume-scroll-home .resume-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: clamp(350px, 65vh, 650px);
+  perspective: 1400px;
+}
+
+.resume-image-stage {
+  position: relative;
+  width: min(85%, 380px);
+  aspect-ratio: 600 / 850;
+  perspective: 1400px;
+  z-index: 2;
+}
+
+.resume-scroll-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.resume-scroll-image:first-child {
+  visibility: visible;
+}
+
+.resume-scroll-home .resume-preview-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: none;
+  filter: drop-shadow(
+    8px 12px 14px rgba(0, 0, 0, 0.12)
+  );
+}
+
+.resume-scroll-home .resume-floating-shadow {
+  bottom: 2%;
+  width: 55%;
+  height: 22px;
+  opacity: 0.45;
+  background: rgba(0, 0, 0, 0.25);
+  filter: blur(22px);
+}
+
+.resume-scroll-home .resume-background-text {
+  opacity: 0.045;
+  animation: resume-text-reveal 0.6s ease both;
+}
+
+.resume-scroll-home .resume-template-details {
+  animation: resume-details-reveal 0.6s ease both;
+}
+
+.resume-nav-links button {
+  font-size: 13px;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.resume-nav-links button:hover {
+  opacity: 1;
+}
+
+/* Scroll indicator */
+
+.resume-scroll-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.resume-scroll-label > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.resume-scroll-mouse {
+  width: 22px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  position: relative;
+}
+
+.resume-scroll-mouse span {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  border-radius: 10px;
+  background: white;
+  animation: resume-scroll-wheel 1.8s infinite;
+}
+
+/* Text animation */
+
+@keyframes resume-details-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes resume-text-reveal {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 0.045;
+    filter: blur(0);
+  }
+}
+
+@keyframes resume-scroll-wheel {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  80%, 100% {
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 900px) {
+  .resume-scroll-home .resume-hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    gap: 20px;
+  }
+
+  .resume-scroll-home .resume-visual {
+    height: 400px;
+  }
+
+  .resume-image-stage {
+    width: min(75%, 245px);
+  }
+
+  .resume-scroll-label {
+    display: none;
+  }
+
+  .resume-scroll-home .resume-background-text {
+    font-size: 15vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-scroll-home .resume-scroll-label {
+    display: none;
+  }
+
+  .resume-scroll-home * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.resume-home {
+  font-family: "Manrope", sans-serif;
+}
+
+.resume-hero-content h1 {
+  font-size: clamp(40px, 4.2vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.resume-hero-content p {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.9;
+  opacity: 0.75;
+}
+
+.resume-logo {
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.resume-template-details h2 {
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.resume-nav-links {
+  font-weight: 500;
+}
+
+.resume-primary-button {
+  font-weight: 600;
+}

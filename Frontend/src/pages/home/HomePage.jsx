@@ -1,145 +1,486 @@
-import Header from "@/components/custom/Header";
-import React, { useEffect } from "react";
-import heroSnapshot from "@/assets/heroSnapshot.png";
+
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useLayoutEffect,
+} from "react";
+
 import { useNavigate } from "react-router-dom";
-import { FaGithub, FaCircle, FaInfoCircle } from "react-icons/fa";
-import { Button } from "@/components/ui/button";
-import { startUser } from "../../Services/login.js";
 import { useDispatch, useSelector } from "react-redux";
+import { FaGithub, FaArrowRight } from "react-icons/fa";
+
+import { startUser } from "../../Services/login.js";
 import { addUserData } from "@/features/user/userFeatures.js";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import "./HomePage.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const templates = [
+  {
+    name: "Executive",
+    background: "#252525",
+    accent: "#D4CBB9",
+    number: "01",
+    description: "Timeless design. Powerful first impressions.",
+    image: "/templates/executive.svg",
+  },
+  {
+    name: "Creative",
+    background: "#C45D16",
+    accent: "#FFB15C",
+    number: "02",
+    description: "Express your creativity. Break conventions.",
+    image: "/templates/creative.svg",
+  },
+  {
+    name: "Professional",
+    background: "#747980",
+    accent: "#DBE4ED",
+    number: "03",
+    description: "Clean, confident and professionally crafted.",
+    image: "/templates/professional.svg",
+  },
+  {
+    name: "Modern",
+    background: "#965963",
+    accent: "#EF9BA9",
+    number: "04",
+    description: "Designed for the next generation of talent.",
+    image: "/templates/modern.svg",
+  },
+];
+
 function HomePage() {
-  const user = useSelector((state) => state.editUser.userData);
+  const [activeTemplate, setActiveTemplate] = useState(0);
+
+  const homeRef = useRef(null);
+  const visualRef = useRef(null);
+  const imageRefs = useRef([]);
+  const timelineRef = useRef(null);
+
+  const user = useSelector(
+    (state) => state.editUser.userData
+  );
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const handleClick = () => {
-    window.open(
-      "https://github.com/sahidrajaansari/Ai-Resume-Builder",
-      "_blank"
-    );
-  };
+
+  const currentTemplate = templates[activeTemplate];
+
+  // Check existing authentication
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchResponse = async () => {
       try {
         const response = await startUser();
-        if (response.statusCode == 200) {
+
+        if (cancelled) return;
+
+        if (response.statusCode === 200) {
           dispatch(addUserData(response.data));
         } else {
           dispatch(addUserData(""));
         }
       } catch (error) {
-        console.log(
-          "Printing from Home Page there was a error ->",
-          error.message
-        );
-        dispatch(addUserData(""));
+        if (!cancelled) {
+          dispatch(addUserData(""));
+        }
       }
     };
+
     fetchResponse();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [dispatch]);
+
+  // Scroll-controlled animation
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+
+    media.add(
+      {
+        desktop: "(min-width: 901px)",
+        mobile: "(max-width: 900px)",
+        reducedMotion: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const { desktop, reducedMotion } = context.conditions;
+
+        const images = imageRefs.current;
+
+        // Initial background
+
+        gsap.set(homeRef.current, {
+          "--theme-bg": templates[0].background,
+          "--theme-accent": templates[0].accent,
+        });
+
+        // Initial image positions
+
+        images.forEach((image, index) => {
+          gsap.set(image, {
+            xPercent: index === 0 ? 0 : 125,
+            y: index === 0 ? 0 : 30,
+            scale: index === 0 ? 1 : 0.72,
+            rotation: index === 0 ? -4 : 18,
+            rotationY: index === 0 ? 0 : -30,
+            autoAlpha: index === 0 ? 1 : 0,
+            filter: index === 0
+              ? "blur(0px)"
+              : "blur(16px)",
+            transformOrigin: "center center",
+          });
+        });
+
+        // Accessible fallback for smaller screens
+        // and reduced-motion preferences
+
+        if (!desktop || reducedMotion) {
+          return;
+        }
+
+        const timeline = gsap.timeline({
+          defaults: {
+            ease: "none",
+          },
+
+          scrollTrigger: {
+            trigger: homeRef.current,
+            start: "top top",
+
+            end: () =>
+              "+=" +
+              window.innerHeight *
+                (templates.length - 1) *
+                1.2,
+
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+
+            snap: {
+              snapTo: 1 / (templates.length - 1),
+              duration: {
+                min: 0.2,
+                max: 0.6,
+              },
+              delay: 0.15,
+              ease: "power2.inOut",
+            },
+          },
+
+          onUpdate: function () {
+            const index = Math.min(
+              templates.length - 1,
+              Math.round(
+                this.progress() *
+                (templates.length - 1)
+              )
+            );
+
+            setActiveTemplate(index);
+          },
+        });
+
+        timelineRef.current = timeline;
+
+        templates.forEach((template, index) => {
+          if (index === templates.length - 1) {
+            return;
+          }
+
+          const next = templates[index + 1];
+          const start = index;
+
+          // Current resume exits towards the left
+
+          timeline.to(
+            images[index],
+            {
+              xPercent: -125,
+              y: -25,
+              rotation: -24,
+              rotationY: 35,
+              scale: 0.72,
+              autoAlpha: 0,
+              filter: "blur(16px)",
+              duration: 1,
+            },
+            start
+          );
+
+          // Next resume enters from the right
+
+          timeline.to(
+            images[index + 1],
+            {
+              xPercent: 0,
+              y: 0,
+              rotation: -4,
+              rotationY: 0,
+              scale: 1,
+              autoAlpha: 1,
+              filter: "blur(0px)",
+              duration: 1,
+            },
+            start
+          );
+
+          // Smooth background colour interpolation
+
+          timeline.to(
+            homeRef.current,
+            {
+              "--theme-bg": next.background,
+              "--theme-accent": next.accent,
+              duration: 1,
+            },
+            start
+          );
+
+          // Subtle shadow transition
+
+          timeline.to(
+            ".resume-floating-shadow",
+            {
+              opacity: 0.15,
+              scale: 0.65,
+              duration: 0.5,
+            },
+            start
+          );
+
+          timeline.to(
+            ".resume-floating-shadow",
+            {
+              opacity: 0.45,
+              scale: 1,
+              duration: 0.5,
+            },
+            start + 0.5
+          );
+        });
+
+        return () => {
+          timelineRef.current = null;
+        };
+      },
+      homeRef
+    );
+
+    return () => {
+      media.revert();
+    };
   }, []);
 
-  const hadnleGetStartedClick = () => {
-    if (user) {
-      console.log("Printing from Homepage User is There ");
-      navigate("/dashboard");
+  // Navigate to a template using pagination
+
+  const goToTemplate = (index) => {
+    const trigger = timelineRef.current?.scrollTrigger;
+
+    if (trigger) {
+      const progress = index / (templates.length - 1);
+
+      const position =
+        trigger.start +
+        (trigger.end - trigger.start) * progress;
+
+      window.scrollTo({
+        top: position,
+        behavior: "smooth",
+      });
     } else {
-      console.log("Printing for Homepage User Not Found");
-      navigate("/auth/sign-in");
+      setActiveTemplate(index);
+
+      imageRefs.current.forEach((image, i) => {
+        gsap.set(image, {
+          xPercent: 0,
+          y: 0,
+          rotation: -4,
+          rotationY: 0,
+          scale: 1,
+          autoAlpha: i === index ? 1 : 0,
+          filter: "blur(0px)",
+        });
+      });
+
+      gsap.set(homeRef.current, {
+        "--theme-bg": templates[index].background,
+        "--theme-accent": templates[index].accent,
+      });
     }
   };
+
+  // Preserve existing dashboard navigation
+
+  const handleGetStartedClick = () => {
+    navigate(
+      user ? "/dashboard" : "/auth/sign-in"
+    );
+  };
+
   return (
-    <>
-      <Header user={user} />
-      <section className="pt-24 pb-20 bg-white">
-        <div className="px-12 mx-auto max-w-7xl">
-          <div className="w-full mx-auto text-left md:w-11/12 xl:w-9/12 md:text-center">
-            <h1 className="mb-8 text-4xl font-extrabold leading-none tracking-normal text-gray-900 md:text-6xl md:tracking-tight">
-              <span>Start</span>{" "}
-              <span className="block w-full py-2 text-transparent bg-clip-text leading-12 bg-gradient-to-r from-green-400 to-purple-500 lg:inline">
-                building a Resume
-              </span>{" "}
-              <span>for your next Job</span>
-            </h1>
-            <p className="px-0 mb-8 text-lg text-gray-600 md:text-xl lg:px-24">
-              Build. Refine. Shine. With AI-Driven Resumes
-            </p>
-            <div className="mb-4 space-x-0 md:space-x-2 md:mb-8">
-              <a
-                className="inline-flex items-center justify-center w-full px-6 py-3 mb-2 text-lg text-white bg-green-400 rounded-2xl sm:w-auto sm:mb-0 hover:cursor-pointer"
-                onClick={hadnleGetStartedClick}
+    <main
+      ref={homeRef}
+      className="resume-home resume-scroll-home"
+    >
+      {/* Navigation */}
+
+      <nav className="resume-navbar">
+        <a href="/" className="resume-logo">
+          RESUME<span>.</span>AI
+        </a>
+
+        <div className="resume-nav-links">
+          <a href="/">Home</a>
+
+          <button onClick={() => goToTemplate(0)}>
+            Templates
+          </button>
+
+          <a
+            href="https://github.com/AmanKhatana-dev/Ai-Resume-Builder"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaGithub />
+            GitHub
+          </a>
+        </div>
+
+        <button
+          className="resume-login"
+          onClick={handleGetStartedClick}
+        >
+          {user ? "Dashboard" : "Sign In"}
+        </button>
+      </nav>
+
+      {/* Main Hero */}
+
+      <section
+        className="resume-hero"
+        id="templates"
+      >
+        <div
+          className="resume-background-text"
+          key={`background-${activeTemplate}`}
+        >
+          {currentTemplate.name.toUpperCase()}
+        </div>
+
+        {/* Left Section */}
+
+        <div className="resume-hero-content">
+          <span className="resume-eyebrow">
+            YOUR CAREER. REIMAGINED.
+          </span>
+
+          <h1>
+            Stand out.
+            <br />
+            Get hired<span>.</span>
+          </h1>
+
+          <p>
+            Create a resume that speaks for you.
+            Designed with intelligence.
+            Built for ambition.
+          </p>
+
+          <button
+            className="resume-primary-button"
+            onClick={handleGetStartedClick}
+          >
+            Build Your Resume
+            <FaArrowRight />
+          </button>
+        </div>
+
+        {/* Animated Resume Images */}
+
+        <div
+          className="resume-visual"
+          ref={visualRef}
+        >
+          <div className="resume-image-stage">
+
+            {templates.map((template, index) => (
+              <div
+                key={template.name}
+                ref={(element) => {
+                  imageRefs.current[index] = element;
+                }}
+                className="resume-scroll-image"
+                aria-hidden={activeTemplate !== index}
               >
-                Get Started
-                <svg
-                  className="w-4 h-4 ml-1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                onClick={handleClick}
-                className="inline-flex items-center justify-center w-full px-6 py-3 mb-2 text-lg bg-gray-100 rounded-2xl sm:w-auto sm:mb-0 cursor-pointer"
-              >
-                Learn More
-                <svg
-                  className="w-4 h-4 ml-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                  ></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div className="w-full mx-auto mt-20 text-center md:w-10/12">
-            <div className="relative z-0 w-full mt-8">
-              <div className="relative overflow-hidden shadow-2xl">
-                <div className="flex items-center justify-between px-4 bg-gradient-to-r from-green-400 to-purple-500 h-11 rounded-t-xl">
-                  <div className="flex space-x-1.5">
-                    <FaCircle className="w-3 h-3 text-white hover:text-gray-300 transition duration-300 transform hover:scale-125" />
-                    <FaCircle className="w-3 h-3 text-white hover:text-gray-300 transition duration-300 transform hover:scale-125" />
-                    <FaCircle className="w-3 h-3 text-white hover:text-gray-300 transition duration-300 transform hover:scale-125" />
-                  </div>
-                  <FaInfoCircle className="text-white hover:text-gray-300 transition duration-300 transform hover:rotate-45" />
-                </div>
                 <img
-                  className="object-cover py-2 px-4 rounded-b-lg transition duration-300 transform hover:scale-105"
-                  src={heroSnapshot}
-                  alt="Dashboard"
+                  src={template.image}
+                  alt={`${template.name} resume preview`}
+                  className="resume-preview-image"
+                  draggable="false"
                 />
               </div>
-            </div>
+            ))}
+
           </div>
+
+          <div className="resume-floating-shadow" />
+        </div>
+
+        {/* Right Section */}
+
+        <div
+          className="resume-template-details"
+          key={`details-${activeTemplate}`}
+        >
+          <span className="resume-template-number">
+            {currentTemplate.number} / 04
+          </span>
+
+          <h2>{currentTemplate.name}</h2>
+
+          <p>{currentTemplate.description}</p>
+
+         
         </div>
       </section>
-      <footer className="bg-white" aria-labelledby="footer-heading">
-        <div className="mt-16 border-t border-gray-900/10 pt-8 sm:mt-20 lg:mt-24 p-5 flex justify-between">
-          <p className="text-xs leading-5 text-gray-500">
-            &copy; 2024 Ai-Resume-Builder. All rights reserved.
-          </p>
-          <div>
-            <Button variant="secondary" onClick={handleClick}>
-              <FaGithub className="w-4 h-4 mr-1" />
-              GitHub
-            </Button>
-          </div>
+
+      {/* Footer */}
+
+      <footer className="resume-footer">
+        <span>DESIGNED FOR YOUR NEXT CHAPTER.</span>
+
+        <div className="resume-pagination">
+          {templates.map((template, index) => (
+            <button
+              key={template.name}
+              className={
+                activeTemplate === index ? "active" : ""
+              }
+              onClick={() => goToTemplate(index)}
+              aria-label={`View ${template.name}`}
+              aria-pressed={activeTemplate === index}
+            >
+              {template.number}
+            </button>
+          ))}
         </div>
+
+        <span>AI RESUME BUILDER © 2026</span>
       </footer>
-    </>
+    </main>
   );
 }
 
